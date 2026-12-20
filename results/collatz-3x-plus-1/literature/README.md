@@ -29,6 +29,32 @@ original theorem before using a numerical input. Indexing, an acceptance
 label, a successful build and a proof of an implication each establish
 different facts.
 
+## Research manuscripts from this review
+
+These manuscripts contain mathematical arguments with specified inputs.
+Neither has a Lean formalization. The thresholds are extremely large.
+
+* [Parity factors on one orbit](factor-complexity.md) gives
+  $P(n)\gg n\log_2\log_2\log_2 n$ at all sufficiently large lengths on
+  a nonrepeating rational orbit, using the effective subspace theorem
+  (AAC). Theorem 1 gives explicit constants for the full parameter
+  range of 173. Its cyclic consequence gives
+  $p_{\rm cyc}(n)\gg\min(n\log_2\log_2\log_2 n,\sqrt{hn})$ for
+  $\log_2 h\le n\le h$ and large $n$, with shortcut period $h$.
+  Theorem 2 instead uses the [polynomial interval manuscript](../polynomial-intervals.md)
+  for a double logarithm outside a zero-density set of dyadic indices.
+* [Rotations of the odd-step exponent word](effective-exponent-rotations.md)
+  supplies an explicit $F(q)$ bounding every nonidentity rotation
+  distance from below on a least cycle of $q$ odd states. It covers
+  half-turns and unrestricted exponents. The constructed lower bound
+  has $F(q)=(200/99+o(1))\log_2\log_2\log_2 q$. It uses AAC, including
+  in the bound on the cycle minimum in §4. This is an asymptotic for
+  the bound, leaving open how large actual rotation distances can be.
+
+The [source and proof bridge for AAC](2026-12-20.md#external-input-for-quantitative-arguments)
+are separate from the Collatz arguments. The check of those links and
+definitions did not include a rebuild of the external Lean project.
+
 ## Manual refresh at the start of an investigation
 
 1. Record the date in UTC and the commit of the research branch. Read the
