@@ -32,7 +32,7 @@ different facts.
 ## Research manuscripts from this review
 
 These manuscripts contain mathematical arguments with specified inputs.
-Neither has a Lean formalization. The thresholds are extremely large.
+The new arguments have not been formalized in Lean. The thresholds are extremely large.
 
 * [Parity factors on one orbit](factor-complexity.md) gives
   $P(n)\gg n\log_2\log_2\log_2 n$ at all sufficiently large lengths on
@@ -50,6 +50,19 @@ Neither has a Lean formalization. The thresholds are extremely large.
   has $F(q)=(200/99+o(1))\log_2\log_2\log_2 q$. It uses AAC, including
   in the bound on the cycle minimum in §4. This is an asymptotic for
   the bound, leaving open how large actual rotation distances can be.
+* [Rotation order and period size](rotation-order-and-scale.md)
+  gives $\min(\log_2 R,\log_2\log_2 q)\ll(s/\log_2(2s))^2$, with
+  rotation order $R$ and distance $s$. It strengthens the bound at
+  intermediate orders. At fixed order use the preceding manuscript.
+  For $R\ge q^\varepsilon$ with fixed $\varepsilon>0$ the earlier
+  [polynomial estimate](../polynomial-rotations.md) is stronger.
+* [Effective separation on binary grids](effective-grid-separation.md)
+  gives an explicit cutoff for arithmetic coincidences used in
+  translated interval counts, including the three systems in
+  [266 v1](https://rstation.ai/problems/collatz/papers/266/v1).
+  It also gives computable constants for the two deadlines in
+  [Tilted energy](../tilted-energy.md), using the numerical bounds
+  in that paper.
 
 The [source and proof bridge for AAC](2026-12-20.md#external-input-for-quantitative-arguments)
 are separate from the Collatz arguments. The check of those links and
