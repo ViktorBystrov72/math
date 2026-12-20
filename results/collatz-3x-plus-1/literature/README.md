@@ -56,6 +56,13 @@ The new arguments have not been formalized in Lean. The thresholds are extremely
   intermediate orders. At fixed order use the preceding manuscript.
   For $R\ge q^\varepsilon$ with fixed $\varepsilon>0$ the earlier
   [polynomial estimate](../polynomial-rotations.md) is stronger.
+* [Subset sums of rotation jumps](rotation-jump-structure.md)
+  treats every order. If $s=O(\log_2\log_2\log_2 q)$, a positive
+  proportion of the $s$ nonzero jump magnitudes have all subset sums
+  separated by more than $\lfloor q/2^{(\log_2 q)^\varepsilon}\rfloor$
+  for each fixed $0<\varepsilon<1$ and all sufficiently large $q$.
+  With at most $a$ distinct jump magnitudes the lower bound becomes
+  $s\gg_a(\log_2\log_2 q/\log_2\log_2\log_2 q)^{1/(a+1)}$.
 * [Effective separation on binary grids](effective-grid-separation.md)
   gives an explicit cutoff for arithmetic coincidences used in
   translated interval counts, including the three systems in
