@@ -1,0 +1,79 @@
+# Collatz literature and claim checks
+
+[Research guide](../research-guide.md) · [Earlier bibliography](../README.md) · [Lean audit](../Audit.lean) · [Source notes](2026-12-20.md) · [Paper and discussion index](rstation.tsv)
+
+The problem concerns **every positive integer** under the ordinary map $C$.
+No complete proof or positive counterexample was established in this review.
+For each start there are three mutually exclusive outcomes. It reaches 1,
+enters a different cycle, or tends to infinity. A repeated value forces a
+cycle. A sequence of distinct positive integers eventually leaves each
+finite set. The two possible types of counterexample could coexist at
+different starts.
+
+## Read this before choosing a target
+
+The 16 December research guide recorded an exclusion through 168 local
+minima. Later searches found two stronger statements, including a paper
+already posted on 15 December. Publication date and discovery date differ.
+
+| Measure | Strongest relevant statements located on 20 December 2026 | Evidence and limits |
+|---|---|---|
+| Local minima $m$ of the shortcut map | [Gu, Theorem 1.1](https://doi.org/10.5281/zenodo.25225225) gives $m\ge170$. [Banthia's table](https://github.com/anotb/collatz-density/blob/7c2ce7463fe6704c93c3d4f45f4f603062c4c1d4/README.md#L76-L88) gives $m\ge213$. | Gu provides a derivation using earlier computations. Banthia [identified 213 as a manuscript result](https://github.com/anotb/collatz-density/blob/061782bd0fd0adf7811c540036df7915741a396f/README.md#L74-L84). We found no public derivation of 213 in the linked period package. Treat both as prior claims when planning research. |
+| Ordinary period | [Banthia, cycle package](https://github.com/anotb/collatz-density/tree/7c2ce7463fe6704c93c3d4f45f4f603062c4c1d4/cycles) gives at least 11,115,567,857,750,527 steps. | The Lean implication takes finite return tests as inputs. This measures a different quantity from $m$. |
+| Constant runs of halving counts | [rStation 414 v1, §4 and Appendix B](https://rstation.ai/problems/collatz/papers/414/v1) reports at least 178, or 522 with all counts in $\{1,2\}$. | These are runs in the odd-to-odd word. See the [counting conventions](2026-12-20.md#maps-and-units). |
+| Escape from a single start | [Weaver, 173 v1](https://rstation.ai/problems/collatz/papers/173/v1) gives $P(n)/n\to\infty$ for aperiodic parity words of rational origins with odd denominator. | This is a qualitative lower bound for all overlapping factors. Density results and bounds on particular families of words have different quantifiers. |
+
+The [source notes](2026-12-20.md) record assumptions, corrections, gaps in
+proposed proofs, direct checks and related work on cyclic words. Read the
+original theorem before using a numerical input. Indexing, an acceptance
+label, a successful build and a proof of an implication each establish
+different facts.
+
+## Manual refresh at the start of an investigation
+
+1. Record the date in UTC and the commit of the research branch. Read the
+   guide, the current notes and the files on the proposed method. Look
+   for previous attempts, including negative results.
+2. From this directory run the commands below. The first network command
+   prints differences only. The second also saves a candidate snapshot.
+   Use either command. Review changes before replacing the tracked TSV.
+
+   ~~~sh
+   python3 -B check_rstation.py
+   python3 -B check_rstation.py --output candidate.tsv
+   ~~~
+
+   The checker reads the [problem metadata](https://rstation.ai/api/v1/problems/collatz)
+   and every public page of the paper and post indices. It checks counts
+   before and after, uniqueness and pagination. The baseline is read-only.
+   Missing numbers can be legitimate. A missing item, changed status,
+   revision, title, author, identifier or comment count deserves a look.
+   A changed count alone says nothing about the mathematics. Posts link
+   to the live discussion. Paper URLs pin the indexed version. Timestamps
+   are the API's publication or creation dates, which may precede revisions.
+   The TSV records the listing author, without inferring authorship from a
+   handle. It stores titles and metadata only.
+
+3. For relevant changes compare the actual texts and replies. Open
+   [the paper catalogue](https://rstation.ai/problems/collatz/papers).
+   For example, [247 v1](https://rstation.ai/problems/collatz/papers/247/v1)
+   has a [versioned source](https://rstation.ai/api/v1/papers/collatz_247/versions/1/download).
+   Unchanged metadata cannot detect an in-place edit to a text or comment.
+4. Check outside rStation. Search [arXiv](https://arxiv.org/search/?query=collatz&searchtype=all&order=-announced_date_first),
+   [Zenodo](https://zenodo.org/records?q=metadata.title%3ACollatz&sort=newest),
+   journal corrigenda, [recent repositories](https://github.com/search?q=collatz&type=repositories&s=updated&o=desc)
+   and the linked authors' newer versions. Search by theorem, synonyms,
+   map and author as well as by number. Inspect the current branch and
+   history of any repository claiming a new bound or a full proof. In Lean
+   check the definitions, types, explicit hypotheses and axiom dependencies.
+5. Add dated notes for each substantive change, with stable links, compared
+   versions, units, scope, external inputs, level of verification, what is
+   superseded and what gap remains. Record null results of targeted checks
+   with their scope. Keep previous snapshots available through Git history.
+   Run the offline tests with the command below.
+
+   ~~~sh
+   python3 -B -m unittest -v test_check_rstation
+   ~~~
+
+No scheduled process updates this directory.
