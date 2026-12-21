@@ -91,8 +91,17 @@ indicated otherwise, logarithms in the comparisons are binary.
   [Periodic pieces and rotation order](periodic-covers-and-order.md)
   gives $\min(\log R,\log\log q)\ll S\log(2S)$ with that same input.
   It strengthens [the earlier order estimate](rotation-order-and-scale.md).
-  For $R\ge q^\epsilon$ with fixed $\epsilon>0$ use the stronger
-  [polynomial bound](../polynomial-rotations.md).
+* [Counting exceptional scales](flag-intervals.md) uses the published
+  Evertse–Ferretti theorem on hyperplanes. Put
+  $\mathcal L(x)=(\log x)^{6/5}/(\log\log x)^{1/5}$. A cycle has
+  $\gg\mathcal L(q)$ shortcut local minima and $S\gg\mathcal L(q/d)$
+  as $q/d\to\infty$ for $d=\min(j,q-j)$. The latter estimate gives
+  no growth at a half-turn.
+* [Rotation orders and exceptional indices](rotation-scale-count.md)
+  gives $\log R\ll S^6\log(2S)$ at **every** period. Outside a
+  zero-density set of integers $\lfloor\log q\rfloor$ it also gives
+  $S\ge(200/297-o(1))\log\log q$ for **all** rotations. The
+  earlier coefficient $25/99$ applies without omitting any index.
 
 ### Positive integer entrances and first meetings
 
@@ -140,6 +149,23 @@ indicated otherwise, logarithms in the comparisons are binary.
   The one-step loss $d_{t-1}-d_t$ is comparable to $F(t)$ at
   every sufficiently large $t$. These address the two questions
   at the end of [178 v1, §3](https://rstation.ai/problems/collatz/papers/178/v1).
+* [Beyond the binary period](beyond-period-visitors.md) studies
+  avoidance of every shortcut orbit from $1,\ldots,M$. Let $H_t(M)$
+  be the sum of $x^{-2}$ over odd starts avoiding this union through
+  time $t$. At $t=k+s$ with $k=\lfloor\log M\rfloor$ and
+  $0\le s\le c(\ln k)^2/\ln\ln k$, the ratio $H_{k+s}(M)/H_k(M)$
+  is comparable to $\rho^s$, where $\rho=2^{H_2(p)-1}$. With up to
+  $\lfloor MF(k)\rfloor$ extra orbits chosen to minimize the mass,
+  [Critical targets, Theorem 2](critical-targets.md) gives the order
+  $M^{-1}F(k)((1+s)\rho^s)^{2/(1+\theta)}$, where
+  $\theta=\log_3(p/(1-p))$. The same order holds for the minimum
+  mass entering at exactly $t+1$.
+* [Recovery at zero drift](critical-targets.md) gives an estimate of
+  the first independent geometric gap of the infinite Syracuse series
+  from its first $i$ ternary digits, with error $O(e^{-c i^{1/10}})$
+  at $p=1/\log 3$. The full series determines all gaps almost surely.
+  The law at this parameter is singular with respect to ternary Haar
+  measure. See [the dimension calculation](2026-12-21.md#recovering-geometric-gaps-at-zero-drift).
 * [Large moments and exceptional cylinders](tilted-cylinder-bounds.md)
   proves a uniform bound on $(1-q)^{-n}\mu_{q,n}(z)$ for geometric
   tail ratios up to $3/5$ and slightly beyond. It extends the
