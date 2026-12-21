@@ -1,5 +1,7 @@
 # Collatz first visits, cycles and escape
 
+[Research update, 21 December 2026](literature/research-2026-12-21.md) · The priority is an upper bound for the [ternary harmonic remainder](literature/harmonic-delay.md), with its linear coefficient fixed. The update distinguishes this from the three-depth statistic in which the coefficient cancels.
+
 16 December 2026 · [Problem and earlier results](README.md) · [Lean audit](Audit.lean)
 
 The conjecture remains open. We have neither a positive counterexample
