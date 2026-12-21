@@ -1,6 +1,6 @@
 # Collatz literature and claim checks
 
-[Research guide](../research-guide.md) · [Earlier bibliography](../README.md) · [Lean audit](../Audit.lean) · [Source notes](2026-12-20.md) · [Paper and discussion index](rstation.tsv)
+[Research guide](../research-guide.md) · [Earlier bibliography](../README.md) · [Lean audit](../Audit.lean) · [20 December](2026-12-20.md) · [21 December](2026-12-21.md) · [Paper and discussion index](rstation.tsv)
 
 The problem concerns **every positive integer** under the ordinary map $C$.
 No complete proof or positive counterexample was established in this review.
@@ -29,51 +29,111 @@ original theorem before using a numerical input. Indexing, an acceptance
 label, a successful build and a proof of an implication each establish
 different facts.
 
-## Research manuscripts from this review
+## Results and proof dependencies
 
-These manuscripts contain mathematical arguments with specified inputs.
-The new arguments have not been formalized in Lean. The thresholds are extremely large.
+All estimates below are necessary conditions or statements about sets
+of starts. The two kinds of counterexample remain open. The effective
+thresholds in the arithmetic estimates can be extremely large. Unless
+indicated otherwise, logarithms in the comparisons are binary.
 
-* [Parity factors on one orbit](factor-complexity.md) gives
-  $P(n)\gg n\log_2\log_2\log_2 n$ at all sufficiently large lengths on
-  a nonrepeating rational orbit, using the effective subspace theorem
-  (AAC). Theorem 1 gives explicit constants for the full parameter
-  range of 173. Its cyclic consequence gives
-  $p_{\rm cyc}(n)\gg\min(n\log_2\log_2\log_2 n,\sqrt{hn})$ for
-  $\log_2 h\le n\le h$ and large $n$, with shortcut period $h$.
-  Theorem 2 instead uses the [polynomial interval manuscript](../polynomial-intervals.md)
-  for a double logarithm outside a zero-density set of dyadic indices.
-* [Rotations of the odd-step exponent word](effective-exponent-rotations.md)
-  supplies an explicit $F(q)$ bounding every nonidentity rotation
-  distance from below on a least cycle of $q$ odd states. It covers
-  half-turns and unrestricted exponents. The constructed lower bound
-  has $F(q)=(200/99+o(1))\log_2\log_2\log_2 q$. It uses AAC, including
-  in the bound on the cycle minimum in §4. This is an asymptotic for
-  the bound, leaving open how large actual rotation distances can be.
-* [Rotation order and period size](rotation-order-and-scale.md)
-  gives $\min(\log_2 R,\log_2\log_2 q)\ll(s/\log_2(2s))^2$, with
-  rotation order $R$ and distance $s$. It strengthens the bound at
-  intermediate orders. At fixed order use the preceding manuscript.
-  For $R\ge q^\varepsilon$ with fixed $\varepsilon>0$ the earlier
-  [polynomial estimate](../polynomial-rotations.md) is stronger.
-* [Subset sums of rotation jumps](rotation-jump-structure.md)
-  treats every order. If $s=O(\log_2\log_2\log_2 q)$, a positive
-  proportion of the $s$ nonzero jump magnitudes have all subset sums
-  separated by more than $\lfloor q/2^{(\log_2 q)^\varepsilon}\rfloor$
-  for each fixed $0<\varepsilon<1$ and all sufficiently large $q$.
-  With at most $a$ distinct jump magnitudes the lower bound becomes
-  $s\gg_a(\log_2\log_2 q/\log_2\log_2\log_2 q)^{1/(a+1)}$.
+### Parity factors and rotations of a cycle
+
+* [A height bound from a flag of successive minima](rational-flag-bound.md)
+  proves a rational three-place estimate with polynomial dependence of
+  the **logarithm** of the height threshold on dimension and inverse
+  margin. It uses intermediate arithmetic results from Sernau's edition
+  of AAC. [Section 9](rational-flag-bound.md#9-sources-and-scope-of-verification)
+  specifies the external input and the parts checked here in Lean.
+* On any escaping positive orbit at least $cN\log\log N$ distinct
+  length-$N$ factors of the shortcut parity word occur within its first
+  $O(N(\log\log N)^2)$ letters for **every** sufficiently large $N$.
+  On a primitive cycle of shortcut period $h$, the cyclic count is
+  $\gg\min(N\log\log N,\sqrt{hN})$ for $\log h\le N\le h$ and large $N$.
+  These follow from [§8 of the flag manuscript](rational-flag-bound.md#8-applications-to-the-two-parts-of-the-collatz-problem)
+  and [Parity factors on one orbit](factor-complexity.md). The latter
+  also gives a triple logarithm with the original AAC theorem and a
+  double logarithm outside a zero-density set of dyadic indices with
+  [the interval estimate](../polynomial-intervals.md).
+* For a least cycle of $q>1$ odd states write $e_i=v_2(3X_i+1)$.
+  Let $S$ count disagreements of this word with its rotation by $j$,
+  $0<j<q$, and let $R=q/\gcd(q,j)$. With $A=\log\log q$,
+  [Large margins](large-margin-rotations.md) gives
+  $S\ge F_+(q)=(20/99+o(1))A$ and
+  $A\min(\log R,A)\ll S\log(2S)$. The asymptotic is for the constructed
+  lower bound. It includes half-turns and unrestricted letter sizes.
+  With at most $a$ different nonzero jump magnitudes the bound becomes
+  $S\gg_a(\log q/A^3)^{1/(14+10a)}$. If $S=O(A)$, a positive fraction
+  of the jumps have all subset sums of their magnitudes separated by
+  more than $\lfloor q/2^{(\log q)^\epsilon}\rfloor$ for any fixed
+  $0<\epsilon<1$ and sufficiently large $q$.
+* The preceding rotation estimates use the flag argument. The original
+  [AAC input](2026-12-20.md#external-input-for-quantitative-arguments)
+  alone gives the explicit lower bound $(200/99+o(1))\log\log\log q$
+  in [Rotations of the odd-step exponent word](effective-exponent-rotations.md)
+  and the [first jump restrictions](rotation-jump-structure.md).
+  [Periodic pieces and rotation order](periodic-covers-and-order.md)
+  gives $\min(\log R,\log\log q)\ll S\log(2S)$ with that same input.
+  It strengthens [the earlier order estimate](rotation-order-and-scale.md).
+  For $R\ge q^\epsilon$ with fixed $\epsilon>0$ use the stronger
+  [polynomial bound](../polynomial-rotations.md).
+
+### Positive integer entrances and first meetings
+
+* [Fractional moments](tilted-entrance-moments.md) gives the exact
+  critical power at every tilt $s>1$ and the exponential growth rate
+  below it. At $s=2$ the critical power is approximately $0.48269222$.
+  The limit there measures escaping starts grouped by equality at
+  a common odd depth. [Theorem 4](tilted-entrance-moments.md#71-a-test-for-cycles-which-allows-escape)
+  gives a separate test for additional cycles using two observations
+  by depth $3n$. Neither limiting quantity has been proved zero.
+  [Entrance.lean](Entrance.lean) checks arithmetic used in the first
+  entrance formula.
+* [Geometric Syracuse collisions](subcritical-renewal.md) bounds
+  normalized collision sums below the critical tail parameter $1/2$.
+  It gives the distribution of the source and its entrance point.
+  For the quadratic tilt the incoming reciprocal-square mass at odd
+  depth $n$ is asymptotic to $3^{-n}/2$ and loses an exponentially
+  small fraction during the next $\lfloor n/2\rfloor$ odd steps.
+* [Large moments and exceptional cylinders](tilted-cylinder-bounds.md)
+  proves a uniform bound on $(1-q)^{-n}\mu_{q,n}(z)$ for geometric
+  tail ratios up to $3/5$ and slightly beyond. It extends the
+  classification of ternary points with nonzero rescaled limit.
+  This normalization differs from the positive quadratic moment
+  by an exponential factor.
+* [First meeting weights](first-meeting-weights.md) treats moving
+  targets on which every future odd iterate is injective. For
+  $s>1$ the masses from weights $x^{-s}$ at first hits have uniformly
+  bounded sums of powers $p>H_2(1/\log 3)/s$, with an endpoint result
+  for $s>-\log(1-1/\log 3)$. Here $H_2$ denotes binary entropy.
+  The same argument gives estimates on excess halving counts and
+  recovery of the total mass from nonzero Fourier modes.
+
+### Weighted descent and simultaneous passage times
+
 * [Effective separation on binary grids](effective-grid-separation.md)
   gives an explicit cutoff for arithmetic coincidences used in
   translated interval counts, including the three systems in
   [266 v1](https://rstation.ai/problems/collatz/papers/266/v1).
-  It also gives computable constants for the two deadlines in
+  It gives computable constants for the two deadlines in
   [Tilted energy](../tilted-energy.md), using the numerical bounds
   in that paper.
+* Set $a=0.9374496$ and $g=1-a$. [Weighted minima](weighted-floor-compression.md)
+  proves $\sum x^{-s}\ll_s 2^{(a-s)k}$ over starts staying strictly
+  above $2^k$ through $\lceil7k/4\rceil$ shortcut steps, for
+  $s\ge33/25$. It uses the grid lemma and the costs in Tilted energy.
+  [Simultaneous descent](weighted-floor-stages.md) extends this to
+  every $s>1$ with a deadline of $O_s(k)$ and treats harmonic weights
+  for first meetings. For $b\ge1$, $D\ge0$ and $D+b\le\log N$, both
+  passage times lie within $O(\sqrt{Db}+b)$ of their respective
+  linear predictions, simultaneously for every depth in $[0,D]$,
+  outside $O(N2^{-gb})$ starts in any positive interval of length $N$.
 
-The [source and proof bridge for AAC](2026-12-20.md#external-input-for-quantitative-arguments)
-are separate from the Collatz arguments. The check of those links and
-definitions did not include a rebuild of the external Lean project.
+The manuscripts explain their proof dependencies. See the
+[source checks of 20 December](2026-12-20.md) and
+[updates of 21 December](2026-12-21.md) for comparisons and the
+limits of the checks. No complete formal verification of these new
+theorems is claimed.
+
 
 ## Manual refresh at the start of an investigation
 
