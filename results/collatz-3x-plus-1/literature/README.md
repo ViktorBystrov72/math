@@ -85,6 +85,12 @@ indicated otherwise, logarithms in the comparisons are binary.
   In a primitive cycle of odd period $q$, equation (4) gives
   $\gg\log\log n$ mismatches between the two blocks adjoining the
   minimum whenever $n<q$ and $q/n\le(\log n)^{1/4-\delta}$.
+* [Counting nearby rotations](nearby-exponent-rotations.md) uses
+  the heights of both states at each of the $q$ phases. The number
+  of shifts of distance at most $s$, including zero, is at most
+  $4096s$ for $\log q\ge C s^{12}$. For $s\le C_0\log\log q$
+  it is bounded in terms of $C_0$ alone. A common periodic template
+  and the least common multiple in (12) enter the linear bound.
 * The preceding rotation estimates use the flag argument. The original
   [AAC input](2026-12-20.md#external-input-for-quantitative-arguments)
   alone gives the explicit lower bound $(200/99+o(1))\log\log\log q$
@@ -170,6 +176,18 @@ indicated otherwise, logarithms in the comparisons are binary.
   (5)–(9) include the constant in the harmonic entry sum, a
   Rayleigh transform at the transition and a periodic factor
   for each fixed $\alpha>\theta$.
+* [Capped inverse trees](capped-tree-renewal.md) gives the limit of
+  the scaled size at every ternary root, allowing an infinite limit,
+  and the exact size tail $C_N/s^2$ at a random sink. It also gives
+  the law of size times minimum position in that tail. For positive
+  integer sinks the comparison works for $s\to\infty$ with
+  $s=o(L^{(1-h_0)/2}(\ln L)^{3/4})$, where $L=X/2^b$ for a cap $X$
+  and $b$ prescribed outgoing parity bits, and $h_0=H_2(1/\log 3)$.
+  [The second moment](capped-tree-variance.md) is infinite at
+  **every** position for the difference with the constant multiple
+  of the exit mass. Replacing that constant by the scalar mean
+  evaluated at the position divided by the maximum legal gain
+  gives a finite square.
 * [Recovery at zero drift](critical-targets.md) gives an estimate of
   the first independent geometric gap of the infinite Syracuse series
   from its first $i$ ternary digits, with error $O(e^{-c i^{1/10}})$
@@ -261,6 +279,12 @@ indicated otherwise, logarithms in the comparisons are binary.
   the largest multiplicity at that count is $(3/2)^{(1-x)n+o(n)}$.
   At positive drift the sampled multiplicity with the count retained
   stabilizes under the stated coupling, with a power tail.
+* [Critical diagonal moments](2026-12-21.md#the-critical-diagonal-at-expanding-multipliers)
+  compares the $a$-adic law of [420 v1, Theorem 4](https://rstation.ai/problems/collatz/papers/420/v1)
+  with the dimension and moment formulas above. At the critical
+  order the moment is unbounded with zero exponential growth.
+  At every strictly larger order the leading exponential has
+  a positive finite limiting coefficient.
 * [Expanding multipliers](expanding-spectrum.md) treats the Fourier
   coefficients given by the limiting meeting probabilities at
   integer shifts. At $5x+1$ the spectral density is in $L^2$.
