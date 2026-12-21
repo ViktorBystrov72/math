@@ -37,6 +37,8 @@ python3 research/pack-18-squares/follow-up/verify_endpoint.py --workers 3
 
 ## Open problems
 
+[Collatz notes, 21 December 2026](results/collatz-3x-plus-1/literature/research-2026-12-21.md) · Harmonic moments, the inverse entropy threshold, first visits to 1 and restrictions on cyclic shifts.
+
 [Collatz research guide](results/collatz-3x-plus-1/research-guide.md) · Exact first-visit tests, cycle certificates, constraints on escape and commands to reproduce the checks.
 
 [The classical Collatz conjecture](results/collatz-3x-plus-1/) remains open. The report distinguishes the verified range from results on the density of starting values and examines recent proof claims. [Lean](ConjectureLab/Collatz.lean) states the conjecture, proves that the ordinary and shortcut maps reach 1 from the same starts, and checks the trajectory of 27.
@@ -169,7 +171,7 @@ The [synchronized preimage report](results/collatz-3x-plus-1/partners.md) studie
 
 The [inverse time bound](results/collatz-3x-plus-1/routing.md) removes the preliminary doublings from the test for reaching 1. For every $n>0$ it suffices and is necessary that $F^{4s}(n)=F^{4s}(y)$ for some integers $s>0$ and $y\ge2^s n$. When the orbit reaches 1, the number of these witnesses grows at least exponentially for all sufficiently large $s$.
 
-The [preimage error report](results/collatz-3x-plus-1/frontier.md) identifies a common exponential rate $R$ for $2^{W_d}$ and the maximum error on any interval of $2\cdot3^{d-1}$ consecutive doublings of any fixed positive start. Here $W_d$ is the least time sufficient to reach every target prime to three with $d$ odd inputs. It proves $2^{110/67}\le R\le 2^{419/210}$. The exponent of the doubling that gives a large error can vary with the depth.
+The [preimage error report](results/collatz-3x-plus-1/frontier.md) identifies a common exponential rate $R$ for $2^{W_d}$ and the maximum error on any interval of $2\cdot3^{d-1}$ consecutive doublings of any fixed positive start. Here $W_d$ is the least time sufficient to reach every target prime to three with $d$ odd inputs. It proves $2^{110/67}\le R\le 2^{419/210}$. The [inverse clock spectrum](results/collatz-3x-plus-1/literature/inverse-clock-spectrum.md) gives the exact base $R=3.12053657\ldots$ and excludes a uniform constant multiplier. The exponent of the doubling that gives a large error can vary with the depth.
 
 The [saving test](results/collatz-3x-plus-1/savings.md) gives another equivalent formulation. For every positive $n$, ask for integers $s,y>0$ with $F^{420s}(n)=2^s F^{420s}(y)$. A least counterexample would have no such witness. One can [prescribe both ends](results/collatz-3x-plus-1/binary-ends.md) of the binary expansion of the tested starts with a fixed delay in $s$. Each finite profile also occurs on starts reaching 1.
 
