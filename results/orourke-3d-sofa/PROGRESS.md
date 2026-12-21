@@ -1,5 +1,13 @@
 # Where the three-dimensional sofa work stands
 
+## Update on 21 December 2026
+
+The [new notes and reproduction instructions](../../research/orourke-3d-sofa/2026-12-21/README.md)
+extend the common volume formula from $16/3$ to $5.32$ and give
+[the sharp length for the whole class of bodies](../../research/orourke-3d-sofa/2026-12-21/CLASS_THRESHOLD.md),
+$\sqrt{33}$. They also cover the [zero-length case](../../research/orourke-3d-sofa/2026-12-21/ZERO_TRANSFER.md).
+The earlier estimates below retain their original hypotheses.
+
 ## Published lines of work before this continuation
 
 The branch names below refer to [ViktorBystrov72/math](https://github.com/ViktorBystrov72/math)
@@ -132,14 +140,13 @@ for $M\ge3$ still lacks a complete cover near the bisectors. The
 verified bound for this range is $2.30$.
 
 1. Does a full-size maximizer admit a continuous passage at six?
-   The question is the same throughout $M\ge16/3$. The [attainment
+   The question is the same throughout $M\ge5.32$. The [attainment
    notes](../../research/orourke-3d-sofa/attainment/) give hypotheses
    under which particular obstructions can be excluded.
 2. Is $V(4)=V$? Do $O(4)$ and $W(4)$ agree? Counting the exceptional
    lengths alone says nothing about this particular length.
-3. What is the least stabilization threshold? Equality of suprema,
-   equality of volume sets and equality of the classes of passing bodies
-   are separate assertions.
+3. What is the exact stabilization threshold for the volume supremum?
+   The threshold for stabilization of the entire class is known.
 
 ## Reproduction
 
