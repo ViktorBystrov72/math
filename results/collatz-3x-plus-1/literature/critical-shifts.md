@@ -80,7 +80,7 @@ $$
 With the additional arithmetic input of §4.2 the same two-sided
 result holds whenever
 $$
-           r-k\ge C_* r\left(\frac{\ln\ln r}{\ln r}\right)^{1/4}     \tag{5}
+           r-k\ge C_* r/(\ln r)^{1/4}                           \tag{5}
 $$
 for a sufficiently large absolute $C_*$. In either range
 $l\min_{d\in\mathcal D} P_t(d)=C_{b,k}(a)+O(r^{-1/512})$.
@@ -350,15 +350,15 @@ Here is the precise arithmetic bound. With
 $H'=\log(\max(|x|,|y|)/\gcd(|x|,|y|))$ and $xy(x-y)\ne0$ integral,
 $$
  |x-y|\min(|x|,|y|)\,|xy|_2\,|xy|_3
- \ge 2^{-C r(\ln\ln r/\ln r)^{1/4}}
+ \ge 2^{-C r/(\ln r)^{1/4}}
                                \qquad (H'\le 12r).                 \tag{15}
 $$
 This is [Grid separation, Lemma 1](effective-grid-separation.md)
-with the threshold replaced by [Partial sums of degrees, Theorem 1](collective-flag-weights.md).
-For clarity, set $\epsilon=C_0(\ln\ln r/\ln r)^{1/4}$ with $C_0$
-sufficiently large. The latter theorem's threshold at dimension two
-and margin $\epsilon$ is at most $r^{1/3}$ for large $r$, by its
-(3). For $H'\le\sqrt r$ the elementary bound $2^{-H'}$ suffices,
+with the threshold from [Reserving order, Theorem 3](asymmetric-jet-elimination.md).
+Set $\epsilon=C_0/(\ln r)^{1/4}$ with $C_0$ sufficiently large.
+By (3) there, $\ln\mathcal A_0(2,\epsilon)\ll\epsilon^{-4}=C_0^{-4}\ln r$.
+This makes the threshold at dimension two and margin $\epsilon$
+at most $r^{1/3}$ for large $r$. For $H'\le\sqrt r$ the elementary bound $2^{-H'}$ suffices,
 by $|xy|_2 |xy|_3\ge1/|xy|$ and $\gcd(|x|,|y|)\mid x-y$.
 Otherwise use the difference and the smaller coordinate at infinity
 and both coordinates at 2 and 3. Their row heights are zero. The

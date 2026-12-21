@@ -59,10 +59,12 @@ indicated otherwise, logarithms in the comparisons are binary.
   $0<j<q$, and let $R=q/\gcd(q,j)$. With $A=\log\log q$,
   [Partial sums of degrees](collective-flag-weights.md) gives
   $S\ge F_\Sigma(q)=(25/99+o(1))A$ for all shifts, including
-  half-turns, and $S\gg\min(\sqrt{q/\min(j,q-j)},(\log q/A)^{1/12})$.
-  The asymptotic is for the constructed lower bound. Letter sizes
-  are unrestricted. With at most $a$ different nonzero jump magnitudes
-  the bound becomes $S\gg_a(\log q/A)^{1/(12+8a)}$.
+  half-turns. This asymptotic describes the constructed lower bound.
+  Letter sizes are unrestricted. [Reserving order](asymmetric-jet-elimination.md)
+  gives $S\gg\min(\sqrt{q/\min(j,q-j)},(\log q)^{1/12})$ and
+  $S\gg_a(\log q)^{1/(12+8a)}$ with at most $a$ distinct nonzero
+  jump magnitudes. [AsymmetricElimination.lean](AsymmetricElimination.lean)
+  checks the two elimination results used to lower the threshold.
   [Large margins](large-margin-rotations.md) also gives
   $A\min(\log R,A)\ll S\log(2S)$. If $S=O(A)$, a positive fraction
   of the jumps have all subset sums of their magnitudes separated by
@@ -160,18 +162,35 @@ indicated otherwise, logarithms in the comparisons are binary.
   $M^{-1}F(k)((1+s)\rho^s)^{2/(1+\theta)}$, where
   $\theta=\log_3(p/(1-p))$. The same order holds for the minimum
   mass entering at exactly $t+1$.
+* [Power weights and first entrance](weighted-avoidance-transition.md)
+  treats $A_t(\alpha)=\alpha M^\alpha\sum x^{-1-\alpha}$ for the
+  same odd starts avoiding the original union. In this window
+  the order is $((1+3^\alpha)/2^{1+\alpha})^t$ for $0<\alpha<\theta$,
+  $\rho^t/\sqrt t$ at $\theta$ and $F(t)$ above it. Equations
+  (5)–(9) include the constant in the harmonic entry sum, a
+  Rayleigh transform at the transition and a periodic factor
+  for each fixed $\alpha>\theta$.
 * [Recovery at zero drift](critical-targets.md) gives an estimate of
   the first independent geometric gap of the infinite Syracuse series
   from its first $i$ ternary digits, with error $O(e^{-c i^{1/10}})$
   at $p=1/\log 3$. The full series determines all gaps almost surely.
   The law at this parameter is singular with respect to ternary Haar
   measure. See [the dimension calculation](2026-12-21.md#recovering-geometric-gaps-at-zero-drift).
-* [Large moments and exceptional cylinders](tilted-cylinder-bounds.md)
-  proves a uniform bound on $(1-q)^{-n}\mu_{q,n}(z)$ for geometric
-  tail ratios up to $3/5$ and slightly beyond. It extends the
-  classification of ternary points with nonzero rescaled limit.
-  This normalization differs from the positive quadratic moment
-  by an exponential factor.
+* [Biased mergers and decoding](biased-waits.md) gives an error
+  $O(\exp(-c i^{1/3}\ln^{2/3}(i+1)))$ at zero drift. It also
+  gives a finite constant entropy loss at all success parameters
+  $p>1/\log 3-\eta$ for some $\eta>0$, and a bound at any specified
+  first balanced meeting time for all nontrivial Bernoulli biases.
+* [Rényi dimensions](power-dimensions.md) gives the rate of every
+  entropy of order $s\ge1$ for the Syracuse series with independent
+  identically distributed gaps having an exponential moment. It is
+  the smaller of the letter entropy of that order and the log of
+  the multiplier. Equations (21)–(23) include other division bases.
+  Theorem 2 and [Large moments and exceptional cylinders](tilted-cylinder-bounds.md)
+  give bounded $(1-q)^{-n}\mu_{q,n}(z)$ and classify the nonzero
+  pointwise limits at every geometric tail ratio $0<q<2/3$ in
+  the ternary case. This normalization differs from the positive
+  quadratic moment by an exponential factor.
 * [Interior parity windows](tilted-interior-windows.md) proves
   $L^{1+\delta}$ absolute continuity of the ternary Syracuse law
   for geometric success parameters $1/2\le\theta\le 0.557$.
@@ -235,6 +254,19 @@ indicated otherwise, logarithms in the comparisons are binary.
 
 ### Information and collisions in translated intervals
 
+* [Image multiplicities](period-multiplicities.md) gives the exact
+  exponential rate at every fixed proportion of odd inputs for
+  every moment of the multiplicity after $n$ shortcuts on an interval
+  of length $2^n$. For $3x+1$ and a proportion tending to $x\ge1/3$
+  the largest multiplicity at that count is $(3/2)^{(1-x)n+o(n)}$.
+  At positive drift the sampled multiplicity with the count retained
+  stabilizes under the stated coupling, with a power tail.
+* [Expanding multipliers](expanding-spectrum.md) treats the Fourier
+  coefficients given by the limiting meeting probabilities at
+  integer shifts. At $5x+1$ the spectral density is in $L^2$.
+  At odd multipliers $a\ge7$ the Fourier series converges absolutely
+  with the exact tail exponent in (3). For $3x+1$ the limiting
+  measure is already known to be the unit mass at zero.
 * [Interval information](interval-information.md) estimates the
   number of starts with the same state and optionally the same odd
   count and residue. Put $r=\log H$ for an interval of length $H$
@@ -253,7 +285,7 @@ indicated otherwise, logarithms in the comparisons are binary.
   class modulo $2^k$, (2)–(5) give the leading term of the class
   minimum, attained up to $O(r^{-1/512})$ on the scaled probability
   outside a fraction $O(\exp(-c r^{1/32}))$. The argument permits
-  $k$ up to $r-Cr(\ln\ln r/\ln r)^{1/4}$. Equation (6) gives the
+  $k$ up to $r-Cr/(\ln r)^{1/4}$. Equation (6) gives the
   coefficient when the exact power of two dividing $d$ is specified.
 
 The manuscripts explain their proof dependencies. See the
