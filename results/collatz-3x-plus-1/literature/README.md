@@ -1,5 +1,7 @@
 # Collatz literature and claim checks
 
+[Research manuscripts, 21 December 2026](research-2026-12-21.md) · [Harmonic moments](harmonic-delay.md) · [Inverse entropy](inverse-entropy-threshold.md) · [Quantitative inverse cost](quantitative-inverse-cost.md) · [Arithmetic checks](checks/)
+
 [Research guide](../research-guide.md) · [Earlier bibliography](../README.md) · [Lean audit](../Audit.lean) · [20 December](2026-12-20.md) · [21 December](2026-12-21.md) · [Paper and discussion index](rstation.tsv)
 
 The problem concerns **every positive integer** under the ordinary map $C$.
