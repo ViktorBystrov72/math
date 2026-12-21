@@ -57,12 +57,14 @@ indicated otherwise, logarithms in the comparisons are binary.
 * For a least cycle of $q>1$ odd states write $e_i=v_2(3X_i+1)$.
   Let $S$ count disagreements of this word with its rotation by $j$,
   $0<j<q$, and let $R=q/\gcd(q,j)$. With $A=\log\log q$,
-  [Large margins](large-margin-rotations.md) gives
-  $S\ge F_+(q)=(20/99+o(1))A$ and
-  $A\min(\log R,A)\ll S\log(2S)$. The asymptotic is for the constructed
-  lower bound. It includes half-turns and unrestricted letter sizes.
-  With at most $a$ different nonzero jump magnitudes the bound becomes
-  $S\gg_a(\log q/A^3)^{1/(14+10a)}$. If $S=O(A)$, a positive fraction
+  [Partial sums of degrees](collective-flag-weights.md) gives
+  $S\ge F_\Sigma(q)=(25/99+o(1))A$ for all shifts, including
+  half-turns, and $S\gg\min(\sqrt{q/\min(j,q-j)},(\log q/A)^{1/12})$.
+  The asymptotic is for the constructed lower bound. Letter sizes
+  are unrestricted. With at most $a$ different nonzero jump magnitudes
+  the bound becomes $S\gg_a(\log q/A)^{1/(12+8a)}$.
+  [Large margins](large-margin-rotations.md) also gives
+  $A\min(\log R,A)\ll S\log(2S)$. If $S=O(A)$, a positive fraction
   of the jumps have all subset sums of their magnitudes separated by
   more than $\lfloor q/2^{(\log q)^\epsilon}\rfloor$ for any fixed
   $0<\epsilon<1$ and sufficiently large $q$.
@@ -94,6 +96,19 @@ indicated otherwise, logarithms in the comparisons are binary.
   For the quadratic tilt the incoming reciprocal-square mass at odd
   depth $n$ is asymptotic to $3^{-n}/2$ and loses an exponentially
   small fraction during the next $\lfloor n/2\rfloor$ odd steps.
+* [Exponential convergence](exponential-renewal.md) bounds the
+  error in the normalized collision limit by $O_q(e^{-c_q n})$
+  for $0<q<1/2$. It gives exponential summability in both the
+  depth and the difference of the two division counts, including
+  for nearby mixed laws. This does not control the rate of loss
+  of the entire positive mass.
+* [Inverse survival](binary-inverse-survival.md) gives the odd
+  Haar masses $(C_L+O(e^{-cn}))(1-2^{-L})^n$ with $C_L>0$ for
+  alphabets $\{1,\ldots,L\}$ with $L=2,3$. The strict and asymptotic
+  tests of [152 v1](https://rstation.ai/problems/collatz/papers/152/v1)
+  have the same leading constant. Rival letters can be arbitrarily
+  large, but the rival's odd depth is bounded by the tested depth.
+  Section 7 counts positive starts at finite logarithmic horizons.
 * [Large moments and exceptional cylinders](tilted-cylinder-bounds.md)
   proves a uniform bound on $(1-q)^{-n}\mu_{q,n}(z)$ for geometric
   tail ratios up to $3/5$ and slightly beyond. It extends the
@@ -107,6 +122,14 @@ indicated otherwise, logarithms in the comparisons are binary.
   for $s>-\log(1-1/\log 3)$. Here $H_2$ denotes binary entropy.
   The same argument gives estimates on excess halving counts and
   recovery of the total mass from nonzero Fourier modes.
+
+* [Harmonic first contacts](harmonic-meeting-layers.md) treats
+  forward-invariant targets with uniformly subexponential growth of
+  preimage counts. The differences of adjacent layers after averaging
+  over one halving count have summable $p$-th powers for
+  $0.9374496<p<1$. One can retain the site, both clocks and an
+  interval test. Theorem 2 permits a separate odd modulus, residue
+  and sampling interval for each first-contact label.
 
 ### Weighted descent and simultaneous passage times
 
@@ -127,6 +150,14 @@ indicated otherwise, logarithms in the comparisons are binary.
   passage times lie within $O(\sqrt{Db}+b)$ of their respective
   linear predictions, simultaneously for every depth in $[0,D]$,
   outside $O(N2^{-gb})$ starts in any positive interval of length $N$.
+
+* [Functional moderate deviations](functional-deviations.md)
+  gives a joint path law for the two clocks and the number of odd
+  steps on translated intervals of length $N$. At scale $n\le\log N$
+  and speed $b\to\infty$, $b=o(n)$, this holds up to each fixed
+  fraction $h<1$ of the depth $n$. Relative descent through the full
+  depth is covered when $(\log N-n)/b\to\infty$. Section 6 treats
+  the conjecture in [Leen v2, §10](https://doi.org/10.5281/zenodo.23269488).
 
 The manuscripts explain their proof dependencies. See the
 [source checks of 20 December](2026-12-20.md) and
