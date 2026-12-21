@@ -319,10 +319,12 @@ limits of the checks. No complete formal verification of these new
 theorems is claimed.
 
 
-The [06:48 source check](2026-12-21.md#public-sources-checked-again-at-0648) covers
-420 papers and 220 posts, including the replies to 220–222, a new
-maximum-height estimate for odd trajectories and a result on simultaneous
-meetings above the individual starting levels.
+The [08:02 source check](2026-12-21.md#public-sources-checked-again-at-0802) covers
+422 papers and 221 posts. The additions concern initial segments with
+at most 146 rises, growth of tilted inverse trees and generating
+functions of the first coefficient crossing. The
+[06:48 update](2026-12-21.md#public-sources-checked-again-at-0648)
+covers estimates for maximum height and simultaneous meetings.
 
 ## Manual refresh at the start of an investigation
 
