@@ -6,11 +6,15 @@ some compact connected body of volume $V$ can pass both turns at full
 scale by a continuous rigid motion. These research notes give partial
 results toward that question.
 
-The [diameter and transfer argument](../../../results/orourke-3d-sofa/upper/REMOTE_SEPARATION.md)
+The [section-depth estimate](../2026-12-21/sofa-depth.md) sharpens the
+[earlier diameter argument](../../../results/orourke-3d-sofa/upper/REMOTE_SEPARATION.md).
+The [transfer theorem](../../../results/orourke-3d-sofa/upper/REMOTE_SEPARATION.md)
 identifies the same supremum and the same full-size attainment question
-for every $M\ge16/3$. It works for both ordinary and relaxed passages.
+for every $M\ge5.32$. It works for both ordinary and relaxed passages.
 The local analyses below still use the distant model at six, with the
-hypotheses specified in each note.
+hypotheses specified in each note. See the [21 December follow-up](../2026-12-21/README.md)
+for examples of connected pose sets, constraints on inballs, and
+conditional results on contact geometry and support directions.
 
 For all $M>0$ the [one-sided limits](../../../results/orourke-3d-sofa/upper/REMOTE_LIMITS.md)
 identify the relaxed maximum and the supremum with clearance. At six
