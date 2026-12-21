@@ -74,6 +74,15 @@ indicated otherwise, logarithms in the comparisons are binary.
   regardless of the number of disagreements. For small $S$ it also
   constrains the sliding sums of $h$ consecutive letters and the
   excess remaining on agreements after large letters are discarded.
+* [Two-row endpoint heights](two-row-endpoint-heights.md) treats
+  two length-$n$ rows of odd states differing at each common time
+  before the end. For adjacent rows with $o(\log\log n)$ different
+  letters and initial log height $O(n)$, the starting height is
+  at least $(2-\log 3)n+E^\#-o(n)$. Here $E^\#$ counts divisions
+  above one once on each agreement and in both rows on a mismatch.
+  In a primitive cycle of odd period $q$, equation (4) gives
+  $\gg\log\log n$ mismatches between the two blocks adjoining the
+  minimum whenever $n<q$ and $q/n\le(\log n)^{1/4-\delta}$.
 * The preceding rotation estimates use the flag argument. The original
   [AAC input](2026-12-20.md#external-input-for-quantitative-arguments)
   alone gives the explicit lower bound $(200/99+o(1))\log\log\log q$
@@ -122,12 +131,28 @@ indicated otherwise, logarithms in the comparisons are binary.
   With the additional inputs of §8 this holds in $[X,2X)$ up to
   $n\le 0.15070\log X$ and $n\le 0.32468\log X$, respectively.
   Equation (6) gives the exponential base for every alphabet cutoff.
+* [The oscillating law of the first smaller visitor](critical-inverse-phases.md)
+  determines the leading factor in the density $d_t$ of starts still
+  avoiding smaller visitors at shortcut time $t$. For
+  $p=1/\log 3$ and $F(t)=2^{(H_2(p)-1)t}(t+1)^{-3/2}$ the ratio
+  $d_t/F(t)$ has a nonconstant phase at $\{pt\}$ with error
+  $O(t^{-1/14})$. Its empirical law has an unbounded density.
+  The one-step loss $d_{t-1}-d_t$ is comparable to $F(t)$ at
+  every sufficiently large $t$. These address the two questions
+  at the end of [178 v1, §3](https://rstation.ai/problems/collatz/papers/178/v1).
 * [Large moments and exceptional cylinders](tilted-cylinder-bounds.md)
   proves a uniform bound on $(1-q)^{-n}\mu_{q,n}(z)$ for geometric
   tail ratios up to $3/5$ and slightly beyond. It extends the
   classification of ternary points with nonzero rescaled limit.
   This normalization differs from the positive quadratic moment
   by an exponential factor.
+* [Interior parity windows](tilted-interior-windows.md) proves
+  $L^{1+\delta}$ absolute continuity of the ternary Syracuse law
+  for geometric success parameters $1/2\le\theta\le 0.557$.
+  With [Leen's transfer](https://doi.org/10.5281/zenodo.23268829)
+  it gives many finite first hits of 1 taking more than $a\ln x$
+  shortcuts for each $a<7.58019332$. The same source gives the
+  larger coefficient $7.626913$ using a finite-state certificate.
 * [First meeting weights](first-meeting-weights.md) treats moving
   targets on which every future odd iterate is injective. For
   $s>1$ the masses from weights $x^{-s}$ at first hits have uniformly
@@ -196,6 +221,14 @@ indicated otherwise, logarithms in the comparisons are binary.
   In the same time window, lists of order $r^{1/4}$ capture a positive
   fraction. Equations (3) and (13) give the leading constant in the
   collision probability and its growing-shift average.
+* [The least merger probability](critical-shifts.md) determines
+  the minimum over **every** shift $1\le d\le H$ at the same times.
+  It has the same leading constant as the average. In a specified
+  class modulo $2^k$, (2)–(5) give the leading term of the class
+  minimum, attained up to $O(r^{-1/512})$ on the scaled probability
+  outside a fraction $O(\exp(-c r^{1/32}))$. The argument permits
+  $k$ up to $r-Cr(\ln\ln r/\ln r)^{1/4}$. Equation (6) gives the
+  coefficient when the exact power of two dividing $d$ is specified.
 
 The manuscripts explain their proof dependencies. See the
 [source checks of 20 December](2026-12-20.md) and
