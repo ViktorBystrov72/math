@@ -1,5 +1,7 @@
 # The classical Collatz conjecture
 
+[21 December 2026](literature/research-2026-12-21.md) · [The harmonic remainder](literature/harmonic-delay.md) · [First visits in every sufficiently large dyadic interval](literature/inverse-entropy-threshold.md) · [Cycle constraints](literature/excursion-cuts.md)
+
 [Research guide, 16 December 2026](research-guide.md) · First visits, restrictions on counterexamples, proof status and reproducible examples.
 
 **Open as of 27 November 2026.** The Collatz conjecture asserts that iterating the ordinary Collatz map from any positive integer eventually reaches 1. [Terence Tao, Conjecture 1.1](https://doi.org/10.1017/fmp.2022.8) · [Open status, Elsenhans, §1](https://link.springer.com/article/10.1007/s40993-026-00811-5)
