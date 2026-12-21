@@ -68,6 +68,12 @@ indicated otherwise, logarithms in the comparisons are binary.
   of the jumps have all subset sums of their magnitudes separated by
   more than $\lfloor q/2^{(\log q)^\epsilon}\rfloor$ for any fixed
   $0<\epsilon<1$ and sufficiently large $q$.
+* [Partial agreement arcs](partial-agreement-arcs.md) shows that
+  covering all disagreements by arcs of total length at most
+  $0.2618q$ requires $\gg\log\log q$ arcs. The estimate holds
+  regardless of the number of disagreements. For small $S$ it also
+  constrains the sliding sums of $h$ consecutive letters and the
+  excess remaining on agreements after large letters are discarded.
 * The preceding rotation estimates use the flag argument. The original
   [AAC input](2026-12-20.md#external-input-for-quantitative-arguments)
   alone gives the explicit lower bound $(200/99+o(1))\log\log\log q$
@@ -109,6 +115,13 @@ indicated otherwise, logarithms in the comparisons are binary.
   have the same leading constant. Rival letters can be arbitrarily
   large, but the rival's odd depth is bounded by the tested depth.
   Section 7 counts positive starts at finite logarithmic horizons.
+* [Smaller visitors at arbitrary incoming times](unrestricted-inverse-survival.md)
+  allows a smaller positive start **any** number of steps to reach
+  the native target. For $L=2,3$ the relative odd density still has
+  the form $(s_L^*+O(e^{-cn}))(1-2^{-L})^n$ with $s_L^*>0$.
+  With the additional inputs of §8 this holds in $[X,2X)$ up to
+  $n\le 0.15070\log X$ and $n\le 0.32468\log X$, respectively.
+  Equation (6) gives the exponential base for every alphabet cutoff.
 * [Large moments and exceptional cylinders](tilted-cylinder-bounds.md)
   proves a uniform bound on $(1-q)^{-n}\mu_{q,n}(z)$ for geometric
   tail ratios up to $3/5$ and slightly beyond. It extends the
@@ -158,6 +171,31 @@ indicated otherwise, logarithms in the comparisons are binary.
   fraction $h<1$ of the depth $n$. Relative descent through the full
   depth is covered when $(\log N-n)/b\to\infty$. Section 6 treats
   the conjecture in [Leen v2, §10](https://doi.org/10.5281/zenodo.23269488).
+
+* [Deviations at the minimum](minimum-deviations.md) characterizes
+  the remaining endpoint condition in terms of small starting values.
+  Leen's open condition (BS$'$) is equivalent to the largest time to
+  reach the global minimum among $x\le Y$ being $Y^{o(1)}$.
+* [Fraction of odd steps](ones-ratio.md) gives an octave lower bound
+  with coefficient $4/\ln(4/3)$ near $1/2$ for odd starts reaching 1.
+  A power saving even for **one exact rational** fraction strictly
+  between $1/2$ and $\log_3 2$ is equivalent to an $O(\ln(2+x))$
+  shortcut time to 1 on all starts that reach it.
+
+### Information and collisions in translated intervals
+
+* [Interval information](interval-information.md) estimates the
+  number of starts with the same state and optionally the same odd
+  count and residue. Put $r=\log H$ for an interval of length $H$
+  and $\mu=1-(\log 3)/2$. At $t=r/\mu+O(\sqrt r)$ it gives the
+  Gaussian term of order $\sqrt r$ in the entropy. Order $\sqrt r$
+  labels suffice to cover the limiting early fraction up to fixed
+  error in every interval and are necessary in the worst translation.
+* [Critical coalescence](critical-coalescence.md) gives the law of the
+  fraction of starts sharing a sampled label at a random translation.
+  In the same time window, lists of order $r^{1/4}$ capture a positive
+  fraction. Equations (3) and (13) give the leading constant in the
+  collision probability and its growing-shift average.
 
 The manuscripts explain their proof dependencies. See the
 [source checks of 20 December](2026-12-20.md) and
