@@ -319,6 +319,11 @@ limits of the checks. No complete formal verification of these new
 theorems is claimed.
 
 
+The [06:48 source check](2026-12-21.md#public-sources-checked-again-at-0648) covers
+420 papers and 220 posts, including the replies to 220–222, a new
+maximum-height estimate for odd trajectories and a result on simultaneous
+meetings above the individual starting levels.
+
 ## Manual refresh at the start of an investigation
 
 1. Record the date in UTC and the commit of the research branch. Read the
